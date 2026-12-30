@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "description": "base schema for all salesorder entities",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Id of a sales order"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of a sales order"
+    },
+    "operationalId": {
+      "type": ["integer", "string"],
+      "description": "Operational id of a sales order"
+    },
+    "status": {
+      "type": "integer",
+      "description": "Status of a sales order"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "orderDate": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Ordered date of a sales order"
+    },
+    "quoteDate": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Start date of a quote"
+    },
+    "quoteUntil": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Finish date of a quote"
+    },
+    "account": {
+      "type": ["integer", "null"],
+      "description": "Id of a cutomer's account"
+    },
+    "accountName": {
+      "type": ["string", "null"],
+      "description": "Name of a cutomer's account"
+    },
+    "contact": {
+      "type": "string",
+      "description": "Contact person of a customer's account"
+    },
+    "VAT": {
+      "type": ["string", "integer", "null"],
+      "description": "VAT reg. no. of a cutomer's account"
+    },
+    "billingAccount": {
+      "type": ["integer", "null"],
+      "description": "Billing account id of a customer's account"
+    },
+    "billingAccountName": {
+      "type": ["string", "null"],
+      "description": "Name of a customer's billing account"
+    },
+    "shippingAccount": {
+      "type": ["integer", "null"],
+      "description": "Id of a shipping account"
+    },
+    "shippingAccountName": {
+      "type": ["string", "null"],
+      "description": "Name of a shipping accountr"
+    },
+    "supplier": {
+      "type": ["integer", "null"],
+      "description": "Id of a supplier's account"
+    },
+    "supplierName": {
+      "type": ["string", "null"],
+      "description": "Name of a supplier contact person"
+    },
+    "supplierContact": {
+      "type": "string",
+      "description": "Name of a supplier contact person"
+    },
+    "responsible": {
+      "type": ["integer", "null"],
+      "description": "Sales executive person's id of a sales order"
+    },
+    "responsibleName": {
+      "type": ["string", "null"],
+      "description": "Sales executive person's name of a sales order"
+    },
+    "projectName": {
+      "type": ["string", "null"],
+      "description": "Name of a project related to a sales order"
+    },
+    "contractName": {
+      "type": ["string", "null"],
+      "description": "Name of a contract"
+    },
+    "contractDPS": {
+      "type": ["integer", "null"],
+      "description": "Contract DPS field for Hansel agreements"
+    },
+    "termsOfPayment": {
+      "type": ["number", "null"],
+      "description": "Terms of payment"
+    },
+    "delayInterest": {
+      "type": ["number", "null"],
+      "description": "Interest on delay of payment"
+    },
+    "invoiceAppendix": {
+      "type": ["integer", "null"],
+      "description": "Invoice appendix"
+    },
+    "totalExcludeVAT": {
+      "type": ["number", "null"],
+      "description": "Total contract value (TCV), total Exclude VAT"
+    }
+  }
+}
