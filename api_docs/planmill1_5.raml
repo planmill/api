@@ -5148,7 +5148,6 @@ resourceTypes:
       exampleCollectionItem: !include resource1_5.schema
 /salesorders: 
   get:
-    body:       application/json:         type: salesorder         example: !include salesorder1_5.sample
     description: Get a list of salesorders. See salesorders/meta for a full set of query parameters (filters) and enumeration lists for integer key properties (fields). The modified date of a sales order also changes when one of its items is added, changed, deleted or reordered, so interval=modified returns the sales orders whose items changed as well, which is more sales orders than before.
     responses:
       200:
