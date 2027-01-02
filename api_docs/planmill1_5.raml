@@ -2200,6 +2200,12 @@ types:
       id?:
         type: integer
         description: "Unique identificator of a salesorder item"
+      created?:
+        type: datetime
+        description: "Creation date of a sales order item"
+      modified?:
+        type: datetime
+        description: "Modification date of a sales order item, the creation date for an item never modified"
   salesorderitem_getId:
     type: salesorderitem_post
     properties: 
@@ -5142,6 +5148,7 @@ resourceTypes:
       exampleCollectionItem: !include resource1_5.schema
 /salesorders: 
   get:
+    description: Get a list of salesorders. See salesorders/meta for a full set of query parameters (filters) and enumeration lists for integer key properties (fields). The modified date of a sales order also changes when one of its items is added, changed, deleted or reordered, so interval=modified returns the sales orders whose items changed as well, which is more sales orders than before.
     responses:
       200:
         body:                  
@@ -5202,7 +5209,7 @@ resourceTypes:
           exampleCollectionItem: !include salesorder_single_meta1_5.sample
     /items:
       get:
-        description: Get a list of sales order items. See salesorder/{sales_order_id}/items/meta for list of filters, columns and formats. Sales order item values are returned in currency of the sales order, currency header does not apply. 
+        description: Get a list of sales order items. See salesorder/{sales_order_id}/items/meta for list of filters, columns and formats. Sales order item values are returned in currency of the sales order, currency header does not apply. Each item is returned with its created and modified dates.
         responses:
           200:
             body:
